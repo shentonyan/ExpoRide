@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "shentonyan" }]
 keywords = ["urban sensing", "air quality", "route optimization", "delivery riders", "verifiable credentials"]
 dependencies = [
-  "cryptography>=42,<47",
+  "cryptography>=42,<51",
   "matplotlib>=3.8,<4",
   "numpy>=1.26,<3",
   "pandas>=2.2,<3",
