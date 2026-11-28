@@ -105,7 +105,7 @@ def inspect(value: Any, path: str = "$") -> list[str]:
 
 def _finite_number(value: Any, *, minimum: float = 0.0) -> bool:
     return (
-        isinstance(value, (int, float))
+        isinstance(value, int | float)
         and not isinstance(value, bool)
         and math.isfinite(float(value))
         and float(value) >= minimum
@@ -231,7 +231,7 @@ def validate_payload(payload: Any) -> list[str]:
             else:
                 node_ids.add(node_id)
             if not all(
-                isinstance(node.get(field), (int, float))
+                isinstance(node.get(field), int | float)
                 and not isinstance(node.get(field), bool)
                 and math.isfinite(float(node[field]))
                 for field in ("x", "y")
