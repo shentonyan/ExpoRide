@@ -1,0 +1,17 @@
+metric,scenario,value
+route_recommendation,honest_and_fake,low_exposure
+dose_reduction_pct,honest_and_fake,60.364257028112455
+median_delay_minutes,honest_and_fake,1.3533333333333317
+recommended_route_within_delay_budget,honest_and_fake,True
+constraint_pass,honest_and_fake,True
+credential_discrimination,honest_and_fake,
+credential_inflation_fake,honest_and_fake,5.714285714285714
+anomaly_detection_rate,honest_and_fake,0.29538690476190477
+fake_qualification_rate,honest_and_fake,1.0
+honest_qualification_rate,honest_and_fake,0.175
+signature_valid,honest_and_fake,True
+replay_blocked,honest_and_fake,True
+tamper_blocked,honest_and_fake,True
+block_weight,honest_and_fake,1.05
+raw_gps_exported,honest_and_fake,False
+synthetic_data,honest_and_fake,True

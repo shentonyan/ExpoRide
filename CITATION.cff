@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use ExpoRide, please cite this software."
+title: "ExpoRide: Privacy-Preserving Exposure-Aware Routing and Incentives"
+authors:
+  - family-names: "Yan"
+    given-names: "Shenton"
+version: 0.1.0
+date-released: 2026-11-28
+license: MIT
+repository-code: "https://github.com/shentonyan/ExpoRide"

@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.docx binary
+
+dashboard/package-lock.json linguist-generated=true
+dashboard/public/data/dashboard.json linguist-generated=true
+outputs/metrics.csv linguist-generated=true
+outputs/run_metadata.json linguist-generated=true
+outputs/figures/*.png linguist-generated=true
+docs/assets/*.png linguist-generated=true

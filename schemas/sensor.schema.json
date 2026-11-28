@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ExpoRide privacy-safe sensor observation",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["timestamp", "rider_id", "grid_id", "pm25_calibrated", "temperature", "humidity"],
+  "properties": {
+    "timestamp": {"type": "string", "format": "date-time"},
+    "rider_id": {"type": "string", "pattern": "^rider_[0-9]{3,}$"},
+    "grid_id": {"type": "string", "pattern": "^g[0-9]{2}_[0-9]{2}$"},
+    "pm25_calibrated": {"type": "number", "minimum": 0},
+    "temperature": {"type": "number", "minimum": -20, "maximum": 60},
+    "humidity": {"type": "number", "minimum": 0, "maximum": 100},
+    "speed_kmh": {"type": "number", "minimum": 0, "maximum": 80}
+  }
+}

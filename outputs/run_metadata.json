@@ -1,0 +1,18 @@
+{
+  "config_sha256": "8226e195a2c30e4708c9203172af3097707c03ee545d1a6bdbf01f42a317099e",
+  "contains_raw_gps": false,
+  "credential_algorithm": "Ed25519",
+  "credential_public_key_fingerprint": "2f269d8b7cc09440f7c571c055a004495e2fb41277a3f3731789c589401d9780",
+  "credential_public_key_pem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA7atN/QaLTv76hEe2bVT6snpWhLR8Tx6XvL3RXNX/4uY=\n-----END PUBLIC KEY-----\n",
+  "days": 7,
+  "exposure_formula": "pm25_calibrated * ventilation_rate(speed) * dt_hours",
+  "fake_riders": 16,
+  "generated_for_simulation": "2026-01-11T22:00:00+00:00",
+  "limitation": "Synthetic values validate software logic only; they are not field measurements.",
+  "required_columns_sha256": "95f357293f0158f5fa91651978aea67e080a5b599592512252247b0226a03bf2",
+  "riders": 56,
+  "rows": 329280,
+  "seed": 20261128,
+  "software_version": "0.1.0",
+  "source_type": "synthetic"
+}
