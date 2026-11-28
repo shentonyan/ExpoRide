@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -53,10 +53,7 @@ def _mean_or_zero(values: pd.Series[Any]) -> float:
 
 
 def _rider_column(events: pd.DataFrame, riders: set[str], column: str) -> pd.Series[Any]:
-    return cast(
-        "pd.Series[Any]",
-        events.loc[events["rider_ref"].astype(str).isin(riders), column],
-    )
+    return events[column].loc[events["rider_ref"].astype(str).isin(riders)]
 
 
 def run_pipeline(config: Config) -> PipelineResult:

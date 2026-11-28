@@ -9,8 +9,9 @@ EPSILON = 1e-6
 
 
 def ventilation_rate(
-    speed_kmh: float | np.ndarray, metabolic_multiplier: float = 1.0
-) -> float | np.ndarray:
+    speed_kmh: float | np.ndarray[tuple[int, ...], np.dtype[np.float64]],
+    metabolic_multiplier: float = 1.0,
+) -> float | np.ndarray[tuple[int, ...], np.dtype[np.float64]]:
     if metabolic_multiplier <= 0:
         raise ValueError("metabolic_multiplier must be positive.")
     speed = np.clip(np.asarray(speed_kmh, dtype=float), 0, 25)
@@ -29,7 +30,9 @@ def _add_time_fields(frame: pd.DataFrame) -> pd.DataFrame:
         result["_minute_index"] = (result["timestamp"] - origin).dt.total_seconds().div(60).astype(
             int
         ) % (24 * 60)
-    result["_hour"] = (result["_minute_index"] // 60).astype(int)
+    result["_day_index"] = result["_day_index"].astype("int64")
+    result["_minute_index"] = result["_minute_index"].astype("int64")
+    result["_hour"] = (result["_minute_index"] // 60).astype("int64")
     return result
 
 

@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 import numpy as np
 import pandas as pd
@@ -32,8 +32,8 @@ def validate_sensor_frame(frame: pd.DataFrame) -> pd.DataFrame:
         selected_columns.append("speed_kmh")
     clean = frame.loc[:, selected_columns].copy()
     clean["timestamp"] = pd.to_datetime(clean["timestamp"], utc=True, errors="raise")
-    clean["rider_id"] = clean["rider_id"].astype("string")
-    clean["grid_id"] = clean["grid_id"].astype("string")
+    clean["rider_id"] = clean["rider_id"].astype(object)
+    clean["grid_id"] = clean["grid_id"].astype(object)
 
     if clean.isna().any().any():
         raise ValueError("Sensor data contains missing values.")
@@ -44,8 +44,9 @@ def validate_sensor_frame(frame: pd.DataFrame) -> pd.DataFrame:
     if not clean["grid_id"].map(lambda value: bool(GRID_PATTERN.fullmatch(value))).all():
         raise ValueError("grid_id must use the gXX_YY format.")
 
-    numeric = clean[["pm25_calibrated", "temperature", "humidity"]].apply(
-        pd.to_numeric, errors="raise"
+    numeric = cast(
+        pd.DataFrame,
+        clean[["pm25_calibrated", "temperature", "humidity"]].apply(pd.to_numeric, errors="raise"),
     )
     if not np.isfinite(numeric.to_numpy()).all():
         raise ValueError("Sensor values must be finite.")
