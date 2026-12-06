@@ -1,0 +1,205 @@
+{
+  "frame": {
+    "source_sha256": "91038ed67348f2b672821eb7ca17b18d1515ca59b05425f57c96065384c81038",
+    "baseNodes": 323713,
+    "baseArcs": 545518,
+    "nodes": 336084,
+    "arcs": 570290,
+    "junctions": 29794,
+    "newWayCount": 302,
+    "newArcsByClass": {
+      "track": 11532,
+      "footway": 10218,
+      "path": 1583,
+      "pedestrian": 1439
+    },
+    "origins": 2764,
+    "pairedOrigins": 2736,
+    "od": 33931,
+    "legacy": 2027
+  },
+  "planned": 814344,
+  "valid": 813015,
+  "missing": 1329,
+  "status": {
+    "no_alternative": 419082,
+    "no_path_540": 320059,
+    "uncertain": 72066,
+    "eligible": 1808,
+    "missing": 1329
+  },
+  "scale_scenarios": {
+    "nearest_fixed": {
+      "eligible": [
+        11232,
+        565,
+        18
+      ],
+      "participation": [
+        1226,
+        57,
+        14
+      ]
+    },
+    "idw_fixed": {
+      "eligible": [
+        11256,
+        575,
+        18
+      ],
+      "participation": [
+        1288,
+        61,
+        14
+      ]
+    },
+    "idw75": {
+      "eligible": [
+        5533,
+        304,
+        18
+      ],
+      "participation": [
+        744,
+        36,
+        11
+      ]
+    },
+    "half": {
+      "eligible": [
+        1808,
+        104,
+        15
+      ],
+      "participation": [
+        270,
+        12,
+        6
+      ]
+    }
+  },
+  "strict_eligible": [
+    1808,
+    104,
+    15
+  ],
+  "policy": [
+    {
+      "hours": 24,
+      "ods": 1,
+      "districts": 1,
+      "reviews": 0,
+      "promised": 384
+    },
+    {
+      "hours": 270,
+      "ods": 12,
+      "districts": 6,
+      "reviews": 246,
+      "promised": 3602
+    },
+    {
+      "hours": 993,
+      "ods": 50,
+      "districts": 11,
+      "reviews": 0,
+      "promised": 9059
+    },
+    {
+      "hours": 1003,
+      "ods": 51,
+      "districts": 11,
+      "reviews": 10,
+      "promised": 9219
+    }
+  ],
+  "deltaHalf": [
+    377,
+    1040
+  ],
+  "net_gains": 733,
+  "gainDistricts": {
+    "Tai Po District": 352,
+    "Yuen Long District": 129,
+    "Southern District": 60,
+    "Tsuen Wan District": 53,
+    "Islands District": 51,
+    "Kwai Tsing District": 46,
+    "Sai Kung District": 19,
+    "North District": 16,
+    "Sha Tin District": 4,
+    "Kowloon City District": 3
+  },
+  "unserved": 805,
+  "noCent": 630,
+  "floorBlocked": 138,
+  "reviewBlocked": 37,
+  "eligibilityGains": 281,
+  "eligibilityLosses": 257,
+  "old_pairs_new_graph": {
+    "eligible": [
+      121,
+      6,
+      3
+    ],
+    "fixed": [
+      31,
+      2,
+      2
+    ],
+    "topup": [
+      82,
+      4,
+      2
+    ],
+    "changesEligible": 7,
+    "changesFixed": 0
+  },
+  "eligible_geometry_pairs": 107,
+  "eligible_dirs_using_new_way": 1,
+  "topup_dirs_using_new_way": 1,
+  "controlled_comparison": [
+    {
+      "graph": "Archived",
+      "endpoints": "Original 2,027",
+      "eligible_hours": 128,
+      "eligible_od": 7,
+      "fixed_hours": 31,
+      "fixed_od": 2,
+      "topup_hours": 82,
+      "topup_od": 4
+    },
+    {
+      "graph": "Archived",
+      "endpoints": "Expanded 33,931",
+      "eligible_hours": 1791,
+      "eligible_od": 104,
+      "fixed_hours": 270,
+      "fixed_od": 12,
+      "topup_hours": 979,
+      "topup_od": 50
+    },
+    {
+      "graph": "Expanded",
+      "endpoints": "Original 2,027",
+      "eligible_hours": 121,
+      "eligible_od": 6,
+      "fixed_hours": 31,
+      "fixed_od": 2,
+      "topup_hours": 82,
+      "topup_od": 4
+    },
+    {
+      "graph": "Expanded",
+      "endpoints": "Expanded 33,931",
+      "eligible_hours": 1808,
+      "eligible_od": 104,
+      "fixed_hours": 270,
+      "fixed_od": 12,
+      "topup_hours": 1003,
+      "topup_od": 51
+    }
+  ],
+  "reachable_directions": 20567,
+  "reachable_hours": 492956
+}

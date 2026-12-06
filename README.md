@@ -31,6 +31,10 @@ privacy-safe evaluation and feedback
 
 ![Interactive dashboard overview](docs/assets/dashboard-overview.png)
 
+## Hong Kong route replay
+
+The [research supplement](docs/supplement/hong-kong-replay/) follows 33,931 directed pickup–delivery pairs across 18 districts. It uses archived hourly air-quality observations and a dated road network. The supplement includes the [51-direction route atlas](docs/supplement/hong-kong-replay/route-atlas.pdf), derived offer records, and a check of the four payment policies. The dashboard above uses its own synthetic data.
+
 ## What is implemented
 
 - **Sensing contracts** — validated privacy-safe CSV ingestion, an ICARUS adapter, deterministic synthetic data, provenance hashes, and a public aggregation boundary.

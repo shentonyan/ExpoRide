@@ -1,5 +1,7 @@
 # ExpoRide mathematical supplement
 
+The [Hong Kong route replay](hong-kong-replay/) provides the expanded network results, route atlas and payment-policy verification.
+
 This supplement gives the derivations for the Hong Kong delivery-order replay. The participation calculation starts after a candidate detour has passed the deadline and exposure checks. All payoffs are scenario values in Hong Kong cents. The sensor readings, delivery decisions and payments have different evidential status. The algebra below describes the decision rule and its assumptions.
 
 ## A. Who would accept the posted quote?
