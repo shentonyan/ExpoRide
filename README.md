@@ -129,6 +129,8 @@ Current outputs are synthetic. The seeded low-reading scenario is also a negativ
 
 See [docs/EVALUATION.md](docs/EVALUATION.md) for the pilot design and proposed targets.
 
+The [mathematical supplement](docs/supplement/README.md) gives the participation threshold, the supervisor's review decision and the road-contrast sensitivity proof for the Hong Kong delivery-order replay, with Lean 4 sources.
+
 ## Quality checks
 
 ```bash
