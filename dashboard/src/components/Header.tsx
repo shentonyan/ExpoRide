@@ -2,9 +2,10 @@ import type { DashboardData } from '../types';
 
 interface HeaderProps {
   data: DashboardData;
+  replay?: boolean;
 }
 
-export function Header({ data }: HeaderProps) {
+export function Header({ data, replay }: HeaderProps) {
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -26,16 +27,18 @@ export function Header({ data }: HeaderProps) {
             Repository demo
           </span>
           <span className="status-item status-muted">Static artifact</span>
-          <span className="synthetic-badge">Synthetic data</span>
+          <span className="synthetic-badge">{replay ? 'Modeled replay' : 'Synthetic data'}</span>
         </div>
       </div>
-      <div className="disclaimer-strip" role="note" aria-label="Synthetic data disclaimer">
+      <div className="disclaimer-strip" role="note" aria-label="Data disclaimer">
         <div className="disclaimer-inner">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3 2.8 19h18.4L12 3Z" />
             <path d="M12 9v4.5M12 16.5v.2" />
           </svg>
-          <p>{data.disclaimer}</p>
+          <p>{replay
+            ? 'Archived air readings inform the model. Routes, payments and rider participation are simulated. No rider journeys or payments were observed.'
+            : data.disclaimer}</p>
         </div>
       </div>
     </header>
