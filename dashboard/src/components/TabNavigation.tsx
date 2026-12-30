@@ -3,6 +3,7 @@ import { useRef, type KeyboardEvent } from 'react';
 const tabs = [
   { id: 'overview', label: 'Overview' },
   { id: 'route-lab', label: 'Route Lab' },
+  { id: 'replay', label: 'Hong Kong replay' },
   { id: 'integrity', label: 'Integrity' },
   { id: 'data-contract', label: 'Data Contract' },
 ] as const;

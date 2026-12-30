@@ -25,7 +25,7 @@ platform block-level incentive + signed rider-held daily credential
 privacy-safe evaluation and feedback
 ```
 
-> **Evidence boundary:** the shipped dashboard is a deterministic synthetic demonstration. It validates software logic, not Hong Kong street-level exposure, health effects, income effects, or rider behavior.
+> **Evidence boundary:** The main dashboard uses synthetic data. The Hong Kong replay combines archived monitoring data with modeled routes and offers. Neither establishes street-level exposure, health effects, income effects, or rider behavior.
 
 ![Route trade-off](outputs/figures/route_tradeoff.png)
 
@@ -33,7 +33,11 @@ privacy-safe evaluation and feedback
 
 ## Hong Kong route replay
 
-The [research supplement](docs/supplement/hong-kong-replay/) follows 33,931 directed pickup–delivery pairs across 18 districts. It uses archived hourly air-quality observations and a dated road network. The supplement includes the [51-direction route atlas](docs/supplement/hong-kong-replay/route-atlas.pdf), derived offer records, and a check of the four payment policies. The dashboard above uses its own synthetic data.
+Open **Hong Kong replay** in the dashboard to compare all four modeled payment policies by pickup district and hour (HKT). Each direction counts once across the selected hours, even if multiple offers qualify. A route-hour counts a direction in one hour, regardless of order volume. The table reports promised Hong Kong dollars, with no observed payments or rider decisions.
+
+Vite reads the supplement’s compressed direction table and eligible offers at startup. Restart the dev server after changing these inputs. Run `python docs/supplement/hong-kong-replay/verify.py` to reconcile the source tables and `npm test` in `dashboard/` to check the dashboard against the published totals. The other four tabs continue to use the synthetic demo.
+
+The [research supplement](docs/supplement/hong-kong-replay/) follows 33,931 directed pickup–delivery pairs across 18 districts. It uses archived hourly air-quality observations and a dated road network. The supplement includes the [51-direction route atlas](docs/supplement/hong-kong-replay/route-atlas.pdf), derived offer records, and a check of the four payment policies.
 
 ## What is implemented
 
@@ -129,7 +133,7 @@ Pollution-aware routing already exists. ExpoRide does **not** claim to be the fi
 
 ## Evaluation status
 
-Current outputs are synthetic. The seeded low-reading scenario is also a negative test: it can inflate credential issuance, and the dashboard reports that risk rather than claiming manipulation resistance. A field evaluation would use fastest-route, shortest-distance, low-exposure-only, and full ExpoRide baselines; measure dose, delay, on-time rate, income, overrides, model error, and integrity failures; and run a bounded pilot of roughly 40 cyclists with 12 sensor kits.
+The demo pipeline produces synthetic outputs. The seeded low-reading scenario is also a negative test: it can inflate credential issuance, and the dashboard reports that risk rather than claiming manipulation resistance. A field evaluation would use fastest-route, shortest-distance, low-exposure-only, and full ExpoRide baselines; measure dose, delay, on-time rate, income, overrides, model error, and integrity failures; and run a bounded pilot of roughly 40 cyclists with 12 sensor kits.
 
 See [docs/EVALUATION.md](docs/EVALUATION.md) for the pilot design and proposed targets.
 

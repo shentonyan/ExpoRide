@@ -6,6 +6,7 @@ import { DataContract } from './views/DataContract';
 import { Integrity } from './views/Integrity';
 import { Overview } from './views/Overview';
 import { RouteLab } from './views/RouteLab';
+import { HongKongReplay } from './views/HongKongReplay';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<TabId>('overview');
@@ -16,7 +17,7 @@ export default function App() {
       <a className="skip-link" href="#main-content">
         Skip to dashboard content
       </a>
-      <Header data={dashboardData} />
+      <Header data={dashboardData} replay={activeTab === 'replay'} />
       <TabNavigation activeTab={activeTab} onChange={setActiveTab} />
       <main id="main-content" className="dashboard-main" tabIndex={-1}>
         <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" hidden={activeTab !== 'overview'}>
@@ -29,6 +30,9 @@ export default function App() {
             onSelectRoute={setSelectedRouteId}
           />
         </div>
+        <div id="panel-replay" role="tabpanel" aria-labelledby="tab-replay" hidden={activeTab !== 'replay'}>
+          <HongKongReplay />
+        </div>
         <div id="panel-integrity" role="tabpanel" aria-labelledby="tab-integrity" hidden={activeTab !== 'integrity'}>
           <Integrity data={dashboardData} />
         </div>
@@ -39,9 +43,9 @@ export default function App() {
       <footer className="site-footer">
         <div>
           <strong>ExpoRide</strong>
-          <span>Privacy-preserving routing prototype · Synthetic demonstration</span>
+          <span>Privacy-preserving routing prototype · {activeTab === 'replay' ? 'Modeled replay' : 'Synthetic demonstration'}</span>
         </div>
-        <span>Schema {dashboardData.schema_version} · Static frontend</span>
+        <span>{activeTab === 'replay' ? 'Hong Kong supplement' : 'Schema ' + dashboardData.schema_version} · Static frontend</span>
       </footer>
     </>
   );
